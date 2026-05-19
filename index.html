@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inteligencia Canina - Transforma la Conducta de tu Perro</title>
+    
+    <!-- Icono -->
+    <link rel="icon" href="https://i.postimg.cc/cHrVMfrj/LOGO-4-min.png" type="image/png">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Poppins:wght@400;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* CONFIGURACIÓN GENERAL */
+        :root { 
+            --color-principal: #002B38; 
+            --color-decorativo: #2491A0;
+            --color-destaque: #F6863D; 
+            --color-texto-blanco: #FFFFFF; 
+        } 
+        
+        html { scroll-behavior: smooth; } 
+        
+        body { 
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px; 
+            color: #333; 
+            background-color: #FFFFFF; 
+            overflow-x: hidden;
+        } 
+        
+        @media (min-width: 768px) { 
+            body { font-size: 19px; } 
+        } 
+        
+        /* Tipografías personalizadas */ 
+        .font-montserrat-black { font-family: 'Montserrat', sans-serif; font-weight: 900; } 
+        .font-montserrat-bold { font-family: 'Montserrat', sans-serif; font-weight: 700; } 
+        .font-poppins-regular { font-family: 'Poppins', sans-serif; font-weight: 400; } 
+        .font-poppins-extrabold { font-family: 'Poppins', sans-serif; font-weight: 800; } 
+        
+        /* Estilos de Títulos Responsivos */ 
+        .hero-promesa { font-size: 24px; } 
+        .hero-subpromesa { font-size: 17px; } 
+        .section-title { 
+            font-size: 24px; 
+            text-transform: uppercase;
+            text-align: center; 
+            margin-bottom: 50px; 
+            color: var(--color-principal); 
+        } 
+        
+        @media (min-width: 768px) { 
+            .hero-promesa { font-size: 40px; line-height: 1.2;} 
+            .hero-subpromesa { font-size: 22px; } 
+            .section-title { font-size: 30px; } 
+        } 
+        
+        /* Estilos de Botones */ 
+        .btn-action { 
+            display: inline-block; 
+            padding: 1rem 2.5rem; 
+            color: var(--color-texto-blanco); 
+            border-radius: 12px; 
+            font-family: 'Montserrat', sans-serif; 
+            font-weight: 700; 
+            font-size: 15px; 
+            text-transform: uppercase; 
+            text-align: center; 
+            background: linear-gradient(90deg, var(--color-destaque), var(--color-decorativo), var(--color-principal), var(--color-destaque)); 
+            background-size: 300% 100%; 
+            animation: gradient-flow 10s linear infinite; 
+            transition: all 0.8s ease; 
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+            text-decoration: none;
+        } 
+        
+        .btn-action:hover { 
+            filter: brightness(1.2); 
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2); 
+            transform: translateY(-2px);
+            color: white;
+        } 
+        
+        @keyframes gradient-flow { 
+            0% { background-position: 0% 50%; } 
+            50% { background-position: 100% 50%; } 
+            100% { background-position: 0% 50%; } 
+        } 
+        
+        @media (min-width: 768px) { 
+            .btn-action { font-size: 22px; } 
+        } 
+        
+        /* Hero: Fondo Estático */ 
+        #hero { 
+            background-image: url('https://i.postimg.cc/YSknV2p1/v-Vbqvmyd-C3-Dyog4-W89bfj7-min.png');
+            background-position: center; 
+            background-repeat: no-repeat; 
+            background-size: cover; 
+        } 
+        
+        /* Línea decorativa */ 
+        .decorative-line { 
+            display: block; 
+            width: 100%;
+            height: 2px; 
+            background-color: var(--color-decorativo); 
+            margin-top: 0.5rem; 
+        } 
+        
+        /* Acordeón de FAQ */ 
+        .faq-item { 
+            margin-bottom: 10px;
+            border-radius: 8px; 
+            overflow: hidden; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        } 
+        
+        .faq-item summary { 
+            background-color: var(--color-principal); 
+            color: white; 
+            padding: 15px 25px; 
+            cursor: pointer;
+            list-style: none; 
+            position: relative; 
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700; 
+            font-size: 18px; 
+            transition: background-color 0.3s; 
+        } 
+        
+        .faq-item summary::-webkit-details-marker { display: none; } 
+        .faq-item summary:hover { background-color: var(--color-decorativo); } 
+        
+        .faq-item summary::after { 
+            content: '\f067'; 
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900; 
+            position: absolute; 
+            right: 25px; 
+            top: 50%; 
+            transform: translateY(-50%); 
+            transition: transform 0.3s ease; 
+        } 
+        
+        .faq-item[open] > summary::after { content: '\f068'; } 
+        
+        .faq-respuesta { 
+            background-color: white;
+            padding: 25px; 
+            border: 1px solid var(--color-decorativo); 
+            border-top: none; 
+        } 
+        
+        .faq-respuesta p { margin: 0; color: var(--color-principal); }
+    </style>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1013654533074957');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1013654533074957&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+<body class="font-poppins-regular bg-gray-50">
+
+    <div class="max-w-[1920px] mx-auto bg-white">
+        
+        <!-- SECCIÓN 1 – HEAD (HERO) -->
+        <section id="hero" class="relative min-h-screen flex items-center py-20">
+            <div class="absolute inset-0 bg-black/40"></div>
+            <div class="relative z-10 w-full max-w-[1140px] mx-auto px-4 sm:px-6">
+                <div class="max-w-2xl text-left">
+                    <img src="https://i.postimg.cc/cHrVMfrj/LOGO-4-min.png" alt="Logo Inteligencia Canina" class="w-full max-w-[280px] sm:max-w-md mb-8">
+                    
+                    <h1 class="hero-promesa font-montserrat-black uppercase mb-4 text-[#F6863D]">
+                        Transforma la conducta y la obediencia de tu perro en tiempo récord
+                    </h1>
+                    
+                    <p class="hero-subpromesa font-montserrat-bold text-white mb-8">
+                        Con el método probado que refuerza su inteligencia y fortalece el vínculo entre ustedes. Sin castigos, sin confusión.
+                    </p>
+                    
+                    <a href="https://pay.hotmart.com/S105909089R" class="btn-action">ENTRENA A TU PERRO HOY MISMO</a>
+                    
+                    <div class="flex flex-wrap items-center space-x-0 space-y-2 sm:space-y-0 sm:space-x-4 mt-6 text-white text-sm">
+                        <span class="w-full sm:w-auto"><i class="fas fa-lock mr-2"></i>Compra Segura</span>
+                        <span class="hidden sm:inline">|</span>
+                        <span class="w-full sm:w-auto"><i class="fas fa-shield-alt mr-2"></i>Garantía de Satisfacción</span>
+                        <span class="hidden sm:inline">|</span>
+                        <span class="w-full sm:w-auto"><i class="fas fa-user-secret mr-2"></i>Privacidad Protegida</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2 – OBJECIONES -->
+        <section class="py-20 bg-white">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+                <h2 class="section-title font-montserrat-black">¿Crees que Entrenar a tu Perro es Difícil?</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <img src="https://i.postimg.cc/SQtPsprh/Ra5-Kn-Y7-MWu-ZU96-BCBx-Gx9-1-min.png" alt="Perro desobediente" class="rounded-lg shadow-lg w-full border-2 border-[#F6863D]">
+                    <div class="space-y-6 text-left">
+                        <p><i class="fas fa-times-circle mr-2 text-[#2491A0]"></i>¿Tu perro ladra sin parar?<span class="decorative-line"></span></p>
+                        <p><i class="fas fa-times-circle mr-2 text-[#2491A0]"></i>¿Sientes que nunca obedece?<span class="decorative-line"></span></p>
+                        <p><i class="fas fa-times-circle mr-2 text-[#2491A0]"></i>¿Se pone ansioso cuando lo dejas solo?<span class="decorative-line"></span></p>
+                        <p><i class="fas fa-times-circle mr-2 text-[#2491A0]"></i>¿Los paseos son un tirón constante?<span class="decorative-line"></span></p>
+                        <p><i class="fas fa-times-circle mr-2 text-[#2491A0]"></i>¿Temes que su conducta agresiva empeore?<span class="decorative-line"></span></p>
+                        <p><i class="fas fa-times-circle mr-2 text-[#2491A0]"></i>¿Piensas que ya es tarde para enseñarle?<span class="decorative-line"></span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3 – MÉTODO ÚNICO -->
+        <section class="py-20 bg-gray-50">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+                <h2 class="section-title font-montserrat-black">El Método Inteligencia Canina®</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6 text-left order-2 md:order-1">
+                        <p><i class="fas fa-check-circle mr-2 text-[#2491A0]"></i>Técnicas probadas sin recurrir al castigo.<span class="decorative-line"></span></p>
+                        <p><i class="fas fa-check-circle mr-2 text-[#2491A0]"></i>Rutinas adaptadas a cachorros y perros adultos.<span class="decorative-line"></span></p>
+                        <p><i class="fas fa-check-circle mr-2 text-[#2491A0]"></i>Soluciones para ladridos, tirones y ansiedad.<span class="decorative-line"></span></p>
+                        <p><i class="fas fa-check-circle mr-2 text-[#2491A0]"></i>Estrategias para socializar sin miedo ni agresión.<span class="decorative-line"></span></p>
+                        <p><i class="fas fa-check-circle mr-2 text-[#2491A0]"></i>Comunicación efectiva para entender su lenguaje.<span class="decorative-line"></span></p>
+                        <p><i class="fas fa-check-circle mr-2 text-[#2491A0]"></i>Actividades que fortalecen el vínculo.<span class="decorative-line"></span></p>
+                    </div>
+                    <img src="https://i.postimg.cc/85b0Cpxt/MOCKAP-EBOOK.png" alt="Mockup Ebook Inteligencia Canina" class="w-full rounded-lg order-1 md:order-2 shadow-lg">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5 – LO QUE LOGRARÁS -->
+        <section class="py-20 bg-gray-50">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6 text-center">
+                <h2 class="section-title font-montserrat-black">De Perro Rebelde a Compañero Ejemplar</h2>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 text-left mt-12">
+                    <div class="p-6 bg-white rounded-lg shadow-md border-t-4 border-[#002B38] hover:shadow-xl transition">
+                        <p><i class="fas fa-dog mr-3 text-2xl text-[#002B38] mb-3 block"></i>Enseñar órdenes básicas como sentarse y quedarse.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md border-t-4 border-[#002B38] hover:shadow-xl transition">
+                        <p><i class="fas fa-comment-slash mr-3 text-2xl text-[#002B38] mb-3 block"></i>Controlar ladridos, destructividad y ansiedad.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md border-t-4 border-[#002B38] hover:shadow-xl transition">
+                        <p><i class="fas fa-users mr-3 text-2xl text-[#002B38] mb-3 block"></i>Lograr paseos tranquilos y sin tirones.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md border-t-4 border-[#002B38] hover:shadow-xl transition">
+                        <p><i class="fas fa-brain mr-3 text-2xl text-[#002B38] mb-3 block"></i>Entrenamiento avanzado y juegos mentales.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md border-t-4 border-[#002B38] hover:shadow-xl transition">
+                        <p><i class="fas fa-comments mr-3 text-2xl text-[#002B38] mb-3 block"></i>Aprender a “leer” a tu perro y responderle.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md border-t-4 border-[#002B38] hover:shadow-xl transition">
+                        <p><i class="fas fa-hand-holding-heart mr-3 text-2xl text-[#002B38] mb-3 block"></i>Fortalecer el vínculo y la confianza mutua.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6 – BONOS -->
+        <section class="py-20 bg-[#002B38]">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6 text-center text-white">
+                <h2 class="section-title text-white font-montserrat-black mb-12">Un Paquete Completo para la Obediencia y el Bienestar</h2>
+                <div class="grid sm:grid-cols-2 gap-8 mt-12 max-w-4xl mx-auto">
+                    <div class="relative bg-white/10 rounded-lg p-6 border-2 border-[#F6863D] transform hover:-translate-y-2 transition duration-300">
+                        <span class="absolute -top-4 -right-4 px-4 py-1 text-black font-bold text-sm rounded-full bg-yellow-400 shadow-lg">GRATIS</span>
+                        <img src="https://i.postimg.cc/kgs2P0qx/4b27a51c-min.png" alt="Bono 1" class="w-full mb-4 rounded">
+                        <h3 class="font-bold uppercase mb-2 text-[#F6863D]">Bono #1: Multientrenamiento Canino</h3>
+                        <p class="text-sm mb-4">Aprende a adiestrar a dos o más perros sin perder el control.</p>
+                        <p class="mt-auto border-t border-white/20 pt-4">
+                            <span class="line-through text-red-400">Precio Normal: $12</span> | 
+                            <span class="font-bold uppercase text-[#1BEB6F]">Hoy Gratis</span>
+                        </p>
+                    </div>
+                    
+                    <div class="relative bg-white/10 rounded-lg p-6 border-2 border-[#F6863D] transform hover:-translate-y-2 transition duration-300">
+                        <span class="absolute -top-4 -right-4 px-4 py-1 text-black font-bold text-sm rounded-full bg-yellow-400 shadow-lg">GRATIS</span>
+                        <img src="https://i.postimg.cc/kgq2ZJ3J/f4791c26-min.png" alt="Bono 2" class="w-full mb-4 rounded">
+                        <h3 class="font-bold uppercase mb-2 text-[#F6863D]">Bono #2: Accesorios y Juguetes</h3>
+                        <p class="text-sm mb-4">Juguetes interactivos y herramientas seguras para facilitar el aprendizaje.</p>
+                        <p class="mt-auto border-t border-white/20 pt-4">
+                            <span class="line-through text-red-400">Precio Normal: $12</span> | 
+                            <span class="font-bold uppercase text-[#1BEB6F]">Hoy Gratis</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 7 – OFERTA -->
+        <section class="py-20 bg-gray-50" id="oferta">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+                <h2 class="section-title font-montserrat-black">Tu Oportunidad de Oro para Tener un Perro Obediente y Feliz</h2>
+                
+                <div class="grid lg:grid-cols-2 gap-8 items-stretch mt-12">
+                    
+                    <!-- Columna Izquierda: Lo que incluye -->
+                    <div class="bg-white rounded-xl p-8 border-2 border-[#2491A0] shadow-xl">
+                        <h3 class="font-montserrat-bold text-2xl text-center mb-6 text-[#002B38]">ESTO ES LO QUE TE LLEVAS HOY:</h3>
+                        <img src="https://i.postimg.cc/wBqJp9cc/MOCKA-DE-BONOS-COMP.png" alt="Contenido del paquete" class="w-full rounded-md mb-6 shadow-md">
+                        <div class="text-left space-y-6 text-base">
+                            <div>
+                                <h4 class="font-bold text-[#F6863D] text-lg border-b pb-2 mb-2">2 BONOS EXCLUSIVOS: $24.00</h4>
+                                <ul class="list-disc list-inside pl-2 space-y-2 text-gray-700 font-medium">
+                                    <li>BONO #1: MULTIENTRENAMIENTO CANINO</li>
+                                    <li>BONO #2: LISTA DE ACCESORIOS Y JUGUETES</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Precio y Botón -->
+                    <div class="relative text-white rounded-xl p-8 text-center flex flex-col justify-center border-4 border-dashed border-[#2491A0] bg-[#002B38] shadow-2xl">
+                        <span class="absolute -top-5 -right-5 px-6 py-2 text-black font-black text-lg rounded-full bg-yellow-400 shadow-xl transform rotate-3">¡OFERTA ÚNICA!</span>
+                        
+                        <p class="font-poppins-extrabold uppercase text-xl md:text-2xl text-gray-300 mb-2">Valor Total: <span class="line-through text-red-400">$92.00</span></p>
+                        
+                        <div class="bg-white/10 rounded-lg p-6 my-6 border border-white/20">
+                            <p class="font-poppins-extrabold uppercase text-2xl sm:text-4xl text-white mb-2">HOY SOLO PAGAS:</p>
+                            <p class="font-montserrat-black text-[4rem] sm:text-[5rem] text-[#F6863D] leading-none drop-shadow-lg">$6.99</p>
+                        </div>
+                        
+                        <a href="https://pay.hotmart.com/S105909089R" class="btn-action text-lg py-4 px-8 mt-4 animate-bounce hover:animate-none">QUIERO APROVECHAR LA OFERTA</a>
+                        
+                        <div class="flex flex-wrap justify-center gap-4 mt-8 text-white/80 text-sm">
+                            <span class="flex items-center"><i class="fas fa-lock mr-2"></i>Compra Segura</span>
+                            <span class="hidden sm:inline">|</span>
+                            <span class="flex items-center"><i class="fas fa-shield-alt mr-2"></i>Garantía de Satisfacción</span>
+                            <span class="hidden sm:inline">|</span>
+                            <span class="flex items-center"><i class="fas fa-user-secret mr-2"></i>Privacidad Protegida</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 8 – GARANTÍA -->
+        <section class="py-20 bg-[#002B38] text-white">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6 text-center">
+                <h2 class="section-title text-white font-montserrat-black">Tu Inversión Está 100% Segura</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center mt-12">
+                    <img src="https://i.postimg.cc/brqt5whM/selo-garantia-png-2.webp" alt="Sello de Garantía" class="w-full max-w-[250px] md:max-w-sm mx-auto drop-shadow-2xl">
+                    <div class="text-left md:text-center space-y-8">
+                        <p class="text-lg leading-relaxed text-gray-200">
+                            Si aplicas el método y no ves mejoras significativas, te devolvemos el 100% de tu dinero. Sin preguntas, sin complicaciones. El único riesgo es seguir conviviendo con los mismos problemas de conducta.
+                        </p>
+                        <a href="https://pay.hotmart.com/S105909089R" class="btn-action shadow-[0_0_20px_rgba(246,134,61,0.5)]">QUIERO LOS 7 DÍAS DE GARANTÍA</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 9 – QUIÉN SOY -->
+        <section class="py-20 bg-white">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+                <h2 class="section-title font-montserrat-black">Conoce a tu Guía en este Viaje de Transformación Canina</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center mt-12">
+                    <div class="text-center md:text-left order-2 md:order-1">
+                        <h3 class="text-3xl font-montserrat-black mb-2 text-[#002B38]">Soy Martín Herrera,</h3>
+                        <p class="text-xl font-bold mb-6 text-[#2491A0]">Adiestrador Canino Profesional Certificado.</p>
+                        <p class="text-gray-600 leading-relaxed text-lg">
+                            Mi misión es simple: ayudarte a disfrutar de un perro equilibrado, obediente y feliz, sin estrés ni castigos. He ayudado a cientos de dueños a recuperar la paz en sus hogares y quiero hacer lo mismo por ti y tu mejor amigo.
+                        </p>
+                    </div>
+                    <div class="order-1 md:order-2 flex justify-center">
+                        <img src="https://i.postimg.cc/Qx9yKn4W/Oh-LINd-GHBix-BBufi-V40m-A-1-min.png" alt="Martín Herrera" class="w-64 h-64 md:w-80 md:h-80 object-cover rounded-full border-4 border-[#F6863D] shadow-2xl">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 10 – PREGUNTAS FRECUENTES -->
+        <section class="py-20 bg-gray-50">
+            <div class="max-w-[800px] mx-auto px-4 sm:px-6">
+                <h2 class="section-title font-montserrat-black">Resolvemos tus Dudas Antes de que Tomes la Mejor Decisión</h2>
+                
+                <div class="faq-container mt-12">
+                    <details class="faq-item" open>
+                        <summary>¿Sirve para cualquier raza o edad?</summary>
+                        <div class="faq-respuesta">
+                            <p>Sí, el método funciona tanto para cachorros como para perros adultos, de todas las razas y tamaños. Los principios de aprendizaje canino son universales.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Necesito experiencia previa en adiestramiento?</summary>
+                        <div class="faq-respuesta">
+                            <p>No. El ebook está diseñado paso a paso tanto para principiantes como para tutores más experimentados que buscan corregir malos hábitos específicos.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Cuánto tiempo toma ver resultados?</summary>
+                        <div class="faq-respuesta">
+                            <p>Puedes notar cambios positivos desde la primera semana si aplicas las técnicas con constancia. El compromiso diario (15-20 min) es clave.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Y si tengo más de un perro?</summary>
+                        <div class="faq-respuesta">
+                            <p>Perfecto. Incluimos un bono especial gratuito para "Multientrenamiento" que te guía paso a paso sobre cómo manejar la dinámica con varios perros a la vez.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Qué pasa si no me funciona?</summary>
+                        <div class="faq-respuesta">
+                            <p>Tienes 7 días completos de garantía a partir de tu compra para revisar el material. Si sientes que no es para ti, solicitas la devolución total y te reintegramos el 100% de tu dinero.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="text-center mt-16">
+                    <a href="https://pay.hotmart.com/S105909089R" class="btn-action">COMIENZO EL ENTRENAMIENTO HOY</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 11 – PIE DE PÁGINA -->
+        <footer class="py-12 bg-[#002B38] border-t-4 border-[#2491A0]">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6 text-center text-gray-400">
+                <img src="https://i.postimg.cc/cHrVMfrj/LOGO-4-min.png" alt="Logo Inteligencia Canina" class="mx-auto mb-8 w-48 sm:w-56 opacity-80 grayscale hover:grayscale-0 transition duration-300">
+                
+                <div class="text-xs space-y-4 max-w-3xl mx-auto">
+                    <p class="space-x-4">
+                        <a href="#" class="hover:text-white transition">Términos de Uso</a> 
+                        <span>|</span> 
+                        <a href="#" class="hover:text-white transition">Políticas de Privacidad</a>
+                    </p>
+                    <p class="leading-relaxed">
+                        DESCARGOS DE RESPONSABILIDAD IMPORTANTES: Este sitio no pertenece ni está respaldado por Facebook, Inc. en ninguna forma. FACEBOOK es una marca registrada de FACEBOOK, Inc.
+                    </p>
+                    <p>
+                        Este producto no garantiza resultados instantáneos o mágicos. La constancia, el amor y la aplicación del método son la clave para el éxito.
+                    </p>
+                    <p class="mt-8 text-white font-bold tracking-widest">
+                        © 2024 INTELIGENCIA CANINA – Todos los derechos reservados.
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Script Simple para cerrar FAQs abiertas (Acordeón) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () { 
+            const allDetails = document.querySelectorAll('.faq-item'); 
+            allDetails.forEach(details => { 
+                details.addEventListener('toggle', event => { 
+                    if (details.open) { 
+                        allDetails.forEach(otherDetails => { 
+                            if (otherDetails !== details) { 
+                                otherDetails.removeAttribute('open'); 
+                            } 
+                        }); 
+                    } 
+                }); 
+            }); 
+        });
+    </script>
+</body>
+</html>
